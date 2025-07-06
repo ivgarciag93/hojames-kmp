@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "274002475921",
+    "project_id": "hojames-kmp",
+    "storage_bucket": "hojames-kmp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:274002475921:android:0dc5fc859a0a2309807830",
+        "android_client_info": {
+          "package_name": "org.ivione93.kotlinfirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfB5bkVr_42aO5f1mPyB_2jxbqgQKrnLg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
