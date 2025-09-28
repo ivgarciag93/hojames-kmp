@@ -7,4 +7,8 @@ class AuthServiceImpl: AuthService {
         return firebaseAuth.login(email, password)
     }
 
+    override suspend fun logout() {
+        return firebaseAuth.logout()
+    }
+
 }

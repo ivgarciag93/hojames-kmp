@@ -37,6 +37,7 @@ kotlin {
             implementation(project.dependencies.platform(libs.firebase.bom))
             implementation(libs.firebase.crashlytics)
             implementation(libs.firebase.auth)
+            implementation(libs.firebase.ai)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
