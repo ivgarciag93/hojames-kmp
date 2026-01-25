@@ -16,6 +16,15 @@ class FirebaseAuthService {
         }
     }
 
+    suspend fun register(email: String, password: String): Result<Unit> {
+        return try {
+            auth.createUserWithEmailAndPassword(email, password).await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     fun isLoggedIn(): Boolean {
         return auth.currentUser != null
     }
