@@ -9,7 +9,7 @@ class ModelService {
     // Initialize the Gemini Developer API backend service
     // Create a `GenerativeModel` instance with a model that supports your use case
     private val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-        .generativeModel("gemini-2.5-flash")
+        .generativeModel("gemini-3-flash-preview")
 
     suspend fun generateText(prompt: String): String? {
         val response = model.generateContent(prompt)

@@ -26,9 +26,12 @@ import org.ivione93.kotlinfirebase.model.User
 import org.ivione93.kotlinfirebase.presentation.initial.HomeScreen
 import org.ivione93.kotlinfirebase.services.firebase.firestore.getFirestoreService
 import org.ivione93.kotlinfirebase.services.firebase.getAuthService
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
 class RegisterScreen : Screen {
 
+    @OptIn(ExperimentalTime::class)
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.current
@@ -103,22 +106,17 @@ class RegisterScreen : Screen {
 
             Button(onClick = {
                 scope.launch {
-                    val resultAuth = true //getAuthService().register(email, password)
-                    if (resultAuth) {
-                        val user = User(
-                            name,
-                            surname,
-                            birth,
-                            email
-                        )
-                       val resultSave = getFirestoreService().saveUser(user)
+                    val resultAuth = getAuthService().register(email, password)
+                    if (resultAuth.isSuccess) {
+                        val user = User(name, surname, birth, email, Clock.System.now())
+                        val resultSave = getFirestoreService().saveUser(user)
                         if (resultSave.isSuccess) {
                             navigator?.push(HomeScreen(email))
                         }else {
                             error = resultSave.exceptionOrNull()?.message ?: "Error desconocido"
                         }
                     } else {
-                        //error = resultAuth.exceptionOrNull()?.message ?: "Error desconocido"
+                        error = resultAuth.exceptionOrNull()?.message ?: "Error desconocido"
                     }
                 }
             }) {
